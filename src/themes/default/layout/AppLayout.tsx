@@ -9,7 +9,7 @@ export default function AppLayout({ slots = {} }: { slots?: Record<string, React
   const pathname = usePathname();
   
   // Daftar halaman yang TIDAK butuh sidebar
-  const noSidebarPages = ['/new-arrivals', '/pre-order', '/about', '/cart', '/search'];
+  const noSidebarPages = ['/new-arrivals', '/pre-order', '/about', '/cart', '/search', '/checkout', '/admin', '/orders'];
   const hasSidebar = !noSidebarPages.some(path => pathname.startsWith(path));
 
   return (

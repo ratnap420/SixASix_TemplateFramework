@@ -1,24 +1,44 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "flowbite-react";
 import { useTheme } from "@/core/theme/ThemeProvider";
 import { useActiveRoute } from "@/hooks/useActiveRoute";
-import { Search, ShoppingCart, Menu, X, Sun, Moon } from "lucide-react";
+import { Search, ShoppingCart, Menu, X, Sun, Moon, Package } from "lucide-react";
 
 export default function AppNavbar() {
   const { themeMode, toggleThemeMode } = useTheme();
   const { isActive } = useActiveRoute();
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [cartCount, setCartCount] = useState(0);
 
   const navLinks = [
     { href: "/", label: "🏠 Home" },
     { href: "/products", label: "🎁 Products" },
     { href: "/new-arrivals", label: "✨ New Arrivals" },
     { href: "/pre-order", label: "📦 Pre-order" },
+    { href: "/orders", label: "📦 My Orders" }, // ← Added Orders link here
     { href: "/about", label: "ℹ️ About" },
   ];
+
+  // Fetch cart count
+  useEffect(() => {
+    const fetchCartCount = async () => {
+      try {
+        const response = await fetch('/api/cart');
+        if (response.ok) {
+          const cart = await response.json();
+          const totalItems = cart.items?.reduce((sum: number, item: any) => sum + item.quantity, 0) || 0;
+          setCartCount(totalItems);
+        }
+      } catch (error) {
+        console.error('Failed to fetch cart count:', error);
+      }
+    };
+
+    fetchCartCount();
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,9 +103,11 @@ export default function AppNavbar() {
                 <button className="flex items-center gap-2 px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors border border-transparent hover:border-purple-200 dark:hover:border-purple-800 rounded-lg bg-transparent hover:bg-purple-50 dark:hover:bg-purple-900/20">
                   <ShoppingCart size={16} />
                   <span>Cart</span>
-                  <span className="bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center group-hover:bg-pink-600 transition-colors">
-                    3
-                  </span>
+                  {cartCount > 0 && (
+                    <span className="bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center group-hover:bg-pink-600 transition-colors">
+                      {cartCount}
+                    </span>
+                  )}
                 </button>
               </div>
             </Link>
@@ -104,9 +126,11 @@ export default function AppNavbar() {
               <div className="relative">
                 <button className="flex items-center gap-1 p-2 text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
                   <ShoppingCart size={16} />
-                  <span className="bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                    3
-                  </span>
+                  {cartCount > 0 && (
+                    <span className="bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                      {cartCount}
+                    </span>
+                  )}
                 </button>
               </div>
             </Link>

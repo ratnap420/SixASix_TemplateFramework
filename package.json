@@ -6,13 +6,22 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate",
+    "db:studio": "prisma studio",
+    "db:setup": "curl -X GET http://localhost:3000/api/setup"
   },
   "dependencies": {
+    "@prisma/client": "^6.18.0",
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^3.0.3",
     "flowbite": "^3.1.2",
-    "flowbite-react": "^0.12.9",
+    "flowbite-react": "^0.12.10",
     "lucide-react": "^0.546.0",
     "next": "16.0.0",
+    "next-auth": "^4.24.13",
+    "prisma": "^6.18.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-icons": "^5.5.0"
